@@ -16,7 +16,7 @@ Gem::Specification.new do |s|
   s.files = `git ls-files -z lib CHANGELOG.md LICENSE README.md`.split("\x0")
   s.require_paths = ["lib"]
 
-  s.required_ruby_version = '>= 3.0'
+  s.required_ruby_version = '>= 2.7'
 
   s.add_dependency 'activesupport', '>= 5.0'
   s.add_dependency 'actionpack', '>= 5.0'

@@ -5,7 +5,11 @@ gemspec
 gem 'puma'
 
 platforms :ruby do
-  gem 'sqlite3'
+  if RUBY_VERSION >= "3.0.0"
+    gem 'sqlite3'
+  else
+    gem 'sqlite3', '~> 1.4.0'
+  end
 end
 
 platforms :jruby do
@@ -33,9 +37,17 @@ if RUBY_VERSION < '3.2'
   gem 'json', '< 3'
 end
 
-if RUBY_VERSION < '4'
+case RUBY_VERSION
+when '2.7'...'3.0'
+  gem 'turbo-rails', '<= 2.0.7'
+  gem 'redis', '~> 4.0'
+when '3.0'...'4'
   gem 'turbo-rails'
   gem 'redis', '~> 4.0'
+end
+
+if RUBY_VERSION < '3.0.0'
+  gem 'concurrent-ruby', '< 1.3.5'
 end
 
 # FIXME: Use releases gems after they support Rails 8.1
