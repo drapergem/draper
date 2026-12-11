@@ -4,8 +4,8 @@ module Draper
   # bazillion methods.
   module LazyHelpers
     # Sends missing methods to the {HelperProxy}.
-    ruby2_keywords def method_missing(method, *args, &block)
-      helpers.send(method, *args, &block)
+    def method_missing(method, ...)
+      helpers.send(method, ...)
     rescue NoMethodError
       super
     end
