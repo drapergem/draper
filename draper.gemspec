@@ -16,14 +16,13 @@ Gem::Specification.new do |s|
   s.files = `git ls-files -z lib CHANGELOG.md LICENSE README.md`.split("\x0")
   s.require_paths = ["lib"]
 
-  s.required_ruby_version = '>= 2.2.2'
+  s.required_ruby_version = '>= 2.7.3'
 
   s.add_dependency 'activesupport', '>= 5.0'
   s.add_dependency 'actionpack', '>= 5.0'
   s.add_dependency 'request_store', '>= 1.0'
   s.add_dependency 'activemodel', '>= 5.0'
   s.add_dependency 'activemodel-serializers-xml', '>= 1.0'
-  s.add_dependency 'ruby2_keywords'
 
   s.add_development_dependency 'ammeter'
   s.add_development_dependency 'rake'

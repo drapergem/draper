@@ -28,8 +28,8 @@ module Draper
 
     # Alias for `helpers.localize`, since localize is something that's used
     # quite often. Further aliased to `l` for convenience.
-    ruby2_keywords def localize(*args)
-      helpers.localize(*args)
+    def localize(...)
+      helpers.localize(...)
     end
 
     alias :l :localize
