@@ -106,7 +106,7 @@ Decorators are the ideal place to:
 
 ## Installation
 
-Draper officially supports Rails 5.2 / Ruby 2.7.3 and later. Add Draper to your Gemfile.
+Add Draper to your Gemfile.
 
 ```ruby
   gem 'draper'
