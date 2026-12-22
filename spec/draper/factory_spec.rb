@@ -11,6 +11,13 @@ module Draper
       it "rejects invalid options" do
         expect{Factory.new(foo: "bar")}.to raise_error ArgumentError, /Unknown key/
       end
+
+      it "does not modify the options hash" do
+        options = {with: Decorator, context: {foo: "bar"}}
+        Factory.new(options)
+
+        expect(options).to eq(with: Decorator, context: {foo: "bar"})
+      end
     end
 
     describe "#decorate" do

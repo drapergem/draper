@@ -11,8 +11,8 @@ module Draper
     #   will be used as the context.
     def initialize(options = {})
       options.assert_valid_keys(:with, :context)
-      @decorator_class = options.delete(:with)
-      @default_options = options
+      @decorator_class = options[:with]
+      @default_options = options.except(:with)
     end
 
     # Decorates an object, inferring whether to create a singular or collection
