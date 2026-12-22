@@ -23,8 +23,8 @@ module Draper
     def method_missing(method, *args, &block)
       return super unless method =~ /^find_(all_|last_|or_(initialize_|create_))?by_/
 
-      result = object_class.send(method, *args, &block)
       options = args.extract_options!
+      result = object_class.send(method, *args, &block)
 
       if method =~ /^find_all/
         decorate_collection(result, options)
