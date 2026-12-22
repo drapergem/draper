@@ -69,6 +69,11 @@ module Draper
 
         expect(decorator.context).to be context
       end
+
+      it "does not pass context to the model class" do
+        expect(Product).to receive(:find_by_name_and_size).with("apples", "large")
+        ProductDecorator.find_by_name_and_size("apples", "large", context: {some: "context"})
+      end
     end
 
     describe ".find_all_by_" do
@@ -93,6 +98,11 @@ module Draper
         decorator = ProductDecorator.find_all_by_name("apples", context: context)
 
         expect(decorator.context).to be context
+      end
+
+      it "does not pass context to the model class" do
+        expect(Product).to receive(:find_all_by_name).with("apples").and_return([])
+        ProductDecorator.find_all_by_name("apples", context: {some: "context"})
       end
     end
 
